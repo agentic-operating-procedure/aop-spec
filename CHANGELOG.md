@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. Format follows [Keep
 
 ## [Unreleased]
 
+### Added
+
+- NM-CAP-5 and the optional `capabilities.skills[].actions` binding declare which permitted procedure actions each Agent Skill implements. The reference validator checks permitted-set membership and variant action coverage. The binding is descriptive and does not grant authority.
+
 ### Changed
 
 - Licence switched from MIT to Apache-2.0 (CR-046).
