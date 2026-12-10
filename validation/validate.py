@@ -138,6 +138,23 @@ def normative_checks(doc, diag):
         if action.lower() not in thens.lower() and not has_default:
             diag.add("$", "permitted action %r is covered by neither a decision rule nor a declared default authority class (NM-AUT-3, CC-7)" % action)
 
+    # NM-CAP-5: when action bindings are declared, they must cover every
+    # variant action and may reference only actions in the permitted set.
+    skills = doc.get("capabilities", {}).get("skills", [])
+    has_action_bindings = any("actions" in skill for skill in skills)
+    if has_action_bindings:
+        permitted_set = set(doc.get("constraints", {}).get("permitted_actions", []))
+        bound_actions = set()
+        for index, skill in enumerate(skills):
+            for action in skill.get("actions", []):
+                bound_actions.add(action)
+                if action not in permitted_set:
+                    diag.add("$", "skill %s binds action %r outside permitted_actions (NM-CAP-5)" % (skill.get("id", index), action))
+        for variant in variants:
+            for action in variant.get("steps", []):
+                if action not in bound_actions:
+                    diag.add("$", "variant %s action %r has no skill binding (NM-CAP-5)" % (variant.get("id"), action))
+
     # NM-STR-9: no variant may be marked as matched on unknown context; the
     # fail-closed const in the schema covers the declarative part. Here we
     # check exception edges that escalate carry a target role (NM-STR-6).
