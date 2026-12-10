@@ -100,7 +100,7 @@ NM-CAP-2: A capability enumerated in the AOP MUST carry the contract declared in
 
 NM-CAP-3: A skill carries no authority of its own. Invocation of a skill does not extend the authority granted by the Authority dimension.
 
-NM-CAP-4: The Capabilities dimension MUST state the credential requirement per capability, and each action executes under short-lived credentials scoped to that action class (SEC-3).
+NM-CAP-4: The Capabilities dimension MUST state the credential requirement per capability, and each action executes under short-lived credentials scoped to that action class (SEC-3).\n\nNM-CAP-5: Where a skill reference declares an `actions` binding, every bound action MUST be in Constraints.permitted_actions, and every action used by a procedure variant MUST be bound to at least one enumerated skill. A binding identifies implementation responsibility; it does not grant authority.
 
 ## 7. Coordination
 
